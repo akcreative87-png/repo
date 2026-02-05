@@ -1,0 +1,36 @@
+# YOLOv8 Experiment Configuration
+# This configuration is designed for a pilot study on traffic sign detection
+# under adverse environmental conditions.
+
+experiment:
+  name: "traffic_sign_adverse_pilot"
+  seed: 42
+  project_dir: "runs"
+
+model:
+  weights: "yolov8n.pt"
+  imgsz: 640
+  batch: 16
+  epochs: 50
+  patience: 10
+  device: "0"
+  workers: 8
+
+augmentation:
+  hsv_h: 0.015
+  hsv_s: 0.7
+  hsv_v: 0.4
+  degrees: 0.0
+  translate: 0.1
+  scale: 0.5
+  shear: 0.0
+  perspective: 0.0
+  flipud: 0.0
+  fliplr: 0.5
+  mosaic: 1.0
+  mixup: 0.0
+
+logging:
+  save_json: true
+  save_csv: true
+  artifact_dir: "artifacts"
